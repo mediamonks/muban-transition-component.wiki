@@ -54,7 +54,7 @@ After extending this mixin a couple of properties are added to your component, y
 
 ### enterViewThreshold
 * Type: `number`
-* Description: Contains a number between 0 - 1. Setting this number to for example 0.5 will trigger the enterView method when the `data-scroll-component` component is already visible for 50% within your viewport.
+* Description: Contains a number between 0 - 1. Setting this number to for example 0.5 will trigger the `enterView` method when the `data-scroll-component` component is already visible for 50% within your viewport.
 
 
 # mubanTransitionCoreMixin
