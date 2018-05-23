@@ -70,7 +70,7 @@ After extending this mixin a couple of properties are added to your component, y
 
 ### eventNamespace
 * Type: `string`
-* Description: contains a unique generated number.
+* Description: contains an unique generated number.
 
 ### disposable
 * Type: `string`
@@ -86,5 +86,5 @@ After extending this mixin a couple of properties are added to your component, y
 
 ### componentId:
 * Type: `string`
-* Description: Contains a unique id, combination of `displayName` and `eventNamespace`
+* Description: Contains an unique id, combination of `displayName` and `eventNamespace`
 
