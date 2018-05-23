@@ -1,5 +1,5 @@
 ## Creating a transition-block/transition-component
-We have added 2 templates for the seng-generator **transition-block** and **transition-component** the __transition-block_ is the replacer for the __block-component__ in Muban and the __transition-component__ is a replacer for a regular __component__ in Muban, but they both share the **mubanTransitionMixin**. By default the __transition-block__ will render a _data-scroll-component_ attribute on the element which the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) will pickup and execute it’s enter/leaveView methods once it’s in/out the viewport. You can also add this attribute(manually) to the __transition-component__ if you would want this same behaviour.
+We have added 2 templates for the seng-generator **transition-block** and **transition-component** the _transition-block_ is the replacer for the **block-component** in Muban and the _transition-component_ is a replacer for a regular **component** in Muban, but they both share the **mubanTransitionMixin**. By default the _transition-block_ will render a `data-scroll-component` attribute on the element which the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) will pickup and execute it’s enter/leaveView methods once it’s in/out the viewport. You can also add this attribute(manually) to the _transition-component_ if you would want this same behaviour.
 
 ### run sg wizard [type] [name]
 ``` sh
@@ -18,14 +18,14 @@ sg wizard transition-block DummyFoo
     └── ...
 
 ### data.yaml
-The boolean scrollComponent will render the _data-scroll-component_ attribute to the .hbs file as shown below.
+The boolean scrollComponent will render the `data-scroll-component` attribute to the .hbs file as shown below.
 
 ```sh
 scrollComponent: true
 ```
 
 ### DummyComponent.hbs
-If the element contains the data-scroll-component, it will be added to the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) and execute transitionIn-Out/start-stopLoopingAnimations methods
+If the element contains the `data-scroll-component`, it will be added to the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) and execute transitionIn-Out/start-stopLoopingAnimations methods
 
 ```sh
 <link rel="stylesheet" href="./dummy-foo.scss">
