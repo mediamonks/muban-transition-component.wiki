@@ -1,4 +1,4 @@
-The muban-transition-component works with[muban](https://github.com/mediamonks/muban), first start with a clean checkout of the muban framework and then follow the steps!
+The muban-transition-component works with [muban](https://github.com/mediamonks/muban), first start with a clean checkout of the muban framework and then follow the steps!
 
 # Manual setup
 
@@ -17,7 +17,7 @@ This wil let you modify the default configuration of the seng-generator, in our 
 ```
 
 ## Modify the App.ts
-Modify the src/App/App.ts so the router view is wrapped inside of a transition component this will make sure the transition out flows of pages are triggered.
+Modify the src/app/component/layout/app/App.ts to add the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager)
 
 
 ```typescript
