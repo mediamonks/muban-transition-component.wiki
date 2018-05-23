@@ -70,7 +70,7 @@ After extending this mixin a couple of properties are added to your component, y
 
 ### eventNamespace
 * Type: `string`
-* Description: contains a namespace
+* Description: contains a unique generated number.
 
 ### disposable
 * Type: `string`
