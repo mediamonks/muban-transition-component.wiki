@@ -68,7 +68,7 @@ This mixin extends the mubanTransitionCoreMixin
    * Setting this number to for example 0.5 will trigger the enterView method when the component is already visible for 50% within your viewport.
    */
   enterViewThreshold: number;
-``
+```
 
 ### mubanTransitionCoreMixin
 ```sh
