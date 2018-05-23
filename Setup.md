@@ -16,7 +16,12 @@ This wil let you modify the default configuration of the seng-generator, in our 
 ./template,./node_modules/muban-transition-component/template
 ```
 
-## Modify the App.ts
+## Scaffold the AbstractTranstionBlock/Component.ts
+```sh
+node ./node_modules/muban-transition-component/tool/scaffold.js
+```
+
+## Modify/Covert the App.ts
 Modify the src/app/component/layout/app/App.ts to add the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager)
 
 
@@ -68,7 +73,7 @@ export default class App extends AbstractComponent {
 For those who do not care about the steps to setup the project you can run the convert and scaffold script to do this for you! Make sure you are in the root of a clean muban project and run the following command:
 
 ```sh
-node ./node_modules/muban-transition-component/tool/convert.js
 node ./node_modules/muban-transition-component/tool/scaffold.js
+node ./node_modules/muban-transition-component/tool/convert.js
 ```
 
