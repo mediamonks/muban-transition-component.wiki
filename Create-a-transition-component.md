@@ -17,6 +17,13 @@ sg wizard transition-block DummyFoo
     │   └── [ComponentName]TransitionController.ts        
     └── ...
 
+### data.yaml
+The boolean scrollComponent will render the _data-scroll-component_ attribute to the .hbs file as shown below.
+
+```sh
+scrollComponent: true
+```
+
 ### DummyComponent.hbs
 If the element contains the data-scroll-component, it will be added to the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) and execute transitionIn-Out/start-stopLoopingAnimations methods
 
