@@ -35,3 +35,5 @@ export default class DummyFoo extends AbstractTransitionBlock {
   }
 }
 ```
+
+_Note: Make sure you remove the listeners when the component get's destroyed_
