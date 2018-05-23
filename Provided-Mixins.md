@@ -40,12 +40,12 @@ After extending this mixin a couple of methods are added to your component, you 
   * `<void>`
 
 ### startLoopingAnimation
-* Description: Starts the main loopingAnimation for the component
+* Description: Starts the loopingAnimation timeline for the component
 * Returns
   * `<void>`
 
 ### stopLoopingAnimation
-* Description: Stops the main loopingAnimation for the component
+* Description: Stops the loopingAnimation timeline for the component
 * Returns
   * `<void>`
 
