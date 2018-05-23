@@ -1,5 +1,7 @@
-### mubanTransitionMixin
+## mubanTransitionMixin
 This mixin extends the mubanTransitionCoreMixin
+
+## Methods:
 
 ```sh
 /**
@@ -70,7 +72,10 @@ This mixin extends the mubanTransitionCoreMixin
   enterViewThreshold: number;
 ```
 
-### mubanTransitionCoreMixin
+## mubanTransitionCoreMixin
+
+## Methods:
+
 ```sh
   eventNamespace: string;
   disposable: DisposableHelper;
