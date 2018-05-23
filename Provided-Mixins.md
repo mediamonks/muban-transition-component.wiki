@@ -60,6 +60,8 @@ After extending this mixin a couple of properties are added to your component, y
 * Description: The transition controller for the component
 
 
+
+
 # mubanTransitionCoreMixin
 This extends the [coreComponent](https://github.com/mediamonks/muban-core/blob/master/src/lib/CoreComponent.ts)
 
