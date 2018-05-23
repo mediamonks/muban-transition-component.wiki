@@ -1,0 +1,74 @@
+The muban-transition-component works with[muban](https://github.com/mediamonks/muban), first start with a clean checkout of the muban framework and then follow the steps!
+
+# Manual setup
+
+## Setup the seng-generator
+
+Nobody likes typing the same code over and over again, to automatically generate code you can use the seng-generator. This generator uses templates to output code, the block system includes custom templates that can be used for generating content-pages, blocks and buttons. To add these templates to the seng-generator you run the following command in the root of your project:
+
+```sh
+sg init
+```
+
+This wil let you modify the default configuration of the seng-generator, in our case we want to modify the **template path**. When it comes up you should modify it to be the following:
+
+```sh
+./template,./node_modules/muban-transition-component/template
+```
+
+## Modify the App.ts
+Modify the src/App/App.ts so the router view is wrapped inside of a transition component this will make sure the transition out flows of pages are triggered.
+
+
+```typescript
+import { IMubanTransitionMixin, MubanTransitionVariable } from 'muban-transition-component';
+import { ScrollTrackerComponentManager } from 'scroll-tracker-component-manager';
+import AbstractComponent from 'app/component/AbstractComponent';
+import getComponentForElement from 'muban-core/lib/utils/getComponentForElement';
+
+export default class App extends AbstractComponent {
+  static displayName: string = 'app-root';
+
+  public scrollTrackerComponentManager: ScrollTrackerComponentManager<IMubanTransitionMixin> = new ScrollTrackerComponentManager<IMubanTransitionMixin>({
+    config: {
+      setDebugLabel: true,
+      debugBorderColor: 'red',
+      resizeDebounce: 100,
+    }
+  });
+
+  constructor(element: HTMLElement) {
+    super(element);
+    // for generic app logic
+  }
+
+  /**
+   * @public
+   * @method allComponentsConstructed
+   */
+  public adopted(): void {
+    this.getElements(`[${MubanTransitionVariable.scrollComponentAttribute}]`).forEach(
+      (element: HTMLElement) => {
+        this.scrollTrackerComponentManager.addComponentToScrollTracker(<IMubanTransitionMixin>getComponentForElement(element));
+      },
+    );
+  }
+
+  public dispose() {
+    // clean up stuff when hot reloading
+    if (this.scrollTrackerComponentManager) {
+      this.scrollTrackerComponentManager.dispose();
+      this.scrollTrackerComponentManager = null;
+    }
+  }
+}
+```
+
+# Automated setup
+For those who do not care about the steps to setup the project you can run the convert and scaffold script to do this for you! Make sure you are in the root of a clean muban project and run the following command:
+
+```sh
+node ./node_modules/muban-transition-component/tool/convert.js
+node ./node_modules/muban-transition-component/tool/scaffold.js
+```
+
