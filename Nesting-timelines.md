@@ -6,11 +6,11 @@ The first method is by using the components element to find it.
 ```sh
 
 protected setupTransitionInTimeline(): void {
-   this.transitionInTimeline.add(this.getTimeline(this.parentController.querySelector('.js-child-component'), TransitionDirection.IN));
+   this.transitionInTimeline.add(this.getTimeline(this.parentController.element.querySelector('.js-child-component'), TransitionDirection.IN));
 }
 
 protected setupTransitionOutTimeline(): void {
-   this.transitionOutTimeline.add(this.getTimeline(this.parentController.querySelector('.js-child-component'), TransitionDirection.OUT));
+   this.transitionOutTimeline.add(this.getTimeline(this.parentController.element.querySelector('.js-child-component'), TransitionDirection.OUT));
 }
 ```
 
@@ -21,7 +21,7 @@ The second method is by using the instance of the component to find it.
 import getComponentForElement from 'muban-core/lib/utils/getComponentForElement';
 
   protected setupTransitionInTimeline(): void {
-    const component = getComponentForElement(this.parentController.querySelector('.js-child-component'));
+    const component = getComponentForElement(this.parentController.element.querySelector('.js-child-component'));
     this.transitionInTimeline.add(this.getTimeline(component, TransitionDirection.IN));
   }
 ```
