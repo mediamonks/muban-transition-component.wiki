@@ -61,6 +61,28 @@ After extending this mixin a couple of properties are added to your component, y
 
 
 # mubanTransitionCoreMixin
+This extends the [coreComponent](https://github.com/mediamonks/muban-core/blob/master/src/lib/CoreComponent.ts)
 
-## Methods:
+## Properties:
+After extending this mixin a couple of properties are added to your component, you can see all of them in the generated documentation. See below for the most common ones!
+
+### eventNamespace
+* Type: `string`
+* Description: contains a namespace
+
+### disposable
+* Type: `string`
+* Description: Contains a disposable-helper, utility class for handling various destructible things like timeouts, promises, disposable-events, etc.
+
+### dispatcher
+* Type: `EventDispatcher`
+* Description: Base class that adds the ability to dispatch events and attach handlers that should becalled when such events are triggered. [seng-event](https://github.com/mediamonks/seng-event/blob/master/src/lib/EventDispatcher.ts)
+
+### displayName:
+* Type: `string`
+* Description: Contains the name of the component
+
+### componentId:
+* Type: `string`
+* Description: Contains a unique id, combination of `displayName` and `eventNamespace`
 
