@@ -31,3 +31,19 @@ If the element contains the data-scroll-component, it will be added to the [scro
   <h1>dummy-foo</h1>
 </section>
 ```
+
+###DummyFoo.ts
+```sh
+import AbstractTransitionBlock from '../AbstractTransitionBlock';
+import DummyFooTransitionController from './DummyFooTransitionController';
+
+export default class DummyFoo extends AbstractTransitionBlock {
+  public static displayName:string = 'dummy-foo';
+  public transitionController:DummyFooTransitionController;
+
+  constructor(el:HTMLElement) {
+    super(el);
+    this.transitionController = new DummyFooTransitionController(this);
+  }
+}
+```
