@@ -1,0 +1,33 @@
+## Creating a transition component
+We have added 2 templates for the seng-generator ‘transition-block’ and ‘transition-component’ the ‘transition-block’ is the replacer for the ‘block-component’ in Muban and the ‘transition-component’ is a replacer for a regular ‘component’ in Muban, but they both share the transition functionality. By default the ‘transition-block’ will render a ‘data-scroll-component’ attribute on the element which the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) will pickup and execute it’s transitionIn/Out methods once it’s in/out the viewport. You can also add this attribute(manually) to the transition-component if you would want this same behaviour.
+
+### run sg wizard
+``` sh
+sg wizard transition-block DummyFoo
+```
+
+### Outputs the following folder structure:
+    /block
+    ├── [ComponentName]/
+    │   └── data.yaml
+    │   └── preset.js
+    │   └── [ComponentName].hbs    
+    │   └── [ComponentName].ts
+    │   └── [ComponentName].scss
+    │   └── [ComponentName]TransitionController.ts        
+    └── ...
+
+### DummyComponent.hbs
+If the element contains the data-scroll-component, it will be added to the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) and execute transitionIn-Out/start-stopLoopingAnimations methods
+
+```sh
+<link rel="stylesheet" href="./dummy-foo.scss">
+<script src="./DummyFoo.ts"></script>
+
+<section
+  data-component="dummy-foo"
+  class="dummy-foo"
+  {{#if scrollComponent}}data-scroll-component{{/if}}
+  <h1>dummy-foo</h1>
+</section>
+```
