@@ -4,6 +4,7 @@ The best part about components is that you can re-use them. This also applies to
 The first method is by using the components element to find it.
 
 ```sh
+import { TransitionDirection } from 'transition-controller';
 
 protected setupTransitionInTimeline(): void {
    this.transitionInTimeline.add(this.getTimeline(this.parentController.element.querySelector('.js-child-component'), TransitionDirection.IN));
@@ -19,6 +20,7 @@ The second method is by using the instance of the component to find it.
 
 ```sh
 import getComponentForElement from 'muban-core/lib/utils/getComponentForElement';
+import { TransitionDirection } from 'transition-controller';
 
   protected setupTransitionInTimeline(): void {
     const component = getComponentForElement(this.parentController.element.querySelector('.js-child-component'));
