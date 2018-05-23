@@ -5,7 +5,7 @@ The transition controller uses the [seng-event](https://github.com/mediamonks/se
 * TransitionOutStart
 * TransitionOutComplete
 
-You can listen to the by adding an event listener to the transitionController:
+You can listen to event the by adding an event listener to the transitionController:
 
 ```sh
 import { TransitionEvent } from 'transition-controller';
