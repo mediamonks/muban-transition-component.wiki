@@ -74,7 +74,7 @@ After extending this mixin a couple of properties are added to your component, y
 
 ### disposable
 * Type: `string`
-* Description: Contains a disposable-helper, utility class for handling various destructible things like timeouts, promises, disposable-events, etc.
+* Description: Contains a disposable-helper, utility class for handling various destructible things like timeouts, promises, disposable listeners, etc.
 
 ### dispatcher
 * Type: `EventDispatcher`
