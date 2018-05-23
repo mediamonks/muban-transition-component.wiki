@@ -32,7 +32,9 @@ If the element contains the data-scroll-component, it will be added to the [scro
 </section>
 ```
 
-###DummyFoo.ts
+### DummyFoo.ts
+This is where we construct the transitionController.
+
 ```sh
 import AbstractTransitionBlock from '../AbstractTransitionBlock';
 import DummyFooTransitionController from './DummyFooTransitionController';
