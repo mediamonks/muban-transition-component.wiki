@@ -88,5 +88,5 @@ class DummyFooTransitionController extends MubanTransitionController<DummyFoo>
   }
 }
 
-export default TestTransitionBlockTransitionController;
+export default DummyFooTransitionController;
 ```
