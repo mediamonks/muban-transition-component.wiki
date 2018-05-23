@@ -25,12 +25,12 @@ After extending this mixin a couple of methods are added to your component, you 
   * `Promise<void>`
 
 ### enterView
-* Description: This method is triggered when a `data-scroll-component` enters the view.
+* Description: This method is triggered when a `data-scroll-component` component enters the view.
 * Returns
   * `<void>`
 
 ### leaveView
-* Description: This method is triggered when a `data-scroll-component` leaves the view.
+* Description: This method is triggered when a `data-scroll-component` component leaves the view.
 * Returns
   * `<void>`
 
@@ -45,9 +45,17 @@ After extending this mixin a couple of methods are added to your component, you 
   * `<void>`
 
 ### stopLoopingAnimation
-* Description: Starts the main loopingAnimation for the component
+* Description: Stops the main loopingAnimation for the component
 * Returns
   * `<void>`
+
+## Properties
+After extending this mixin a couple of properties are added to your component, you can see all of them in the generated documentation. See below for the most common ones!
+
+### enterViewThreshold
+* Type: `number`
+* Description: Contains a number between 0 - 1. Setting this number to for example 0.5 will trigger the enterView method when the `data-scroll-component` component is already visible for 50% within your viewport.
+
 
 # mubanTransitionCoreMixin
 
