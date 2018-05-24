@@ -2,7 +2,7 @@ The muban-transition-component works with [muban](https://github.com/mediamonks/
 
 # Manual setup
 
-## Setup the seng-generator
+## Setup the [seng-generator](https://www.npmjs.com/package/seng-generator)
 
 Nobody likes typing the same code over and over again, to automatically generate code you can use the seng-generator. This generator uses templates to output code, the muban-transition-component includes custom templates that can be used for generating **transition-blocks** and **transition-components**. To add these templates to the seng-generator you run the following command in the root of your project:
 
