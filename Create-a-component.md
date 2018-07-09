@@ -25,7 +25,7 @@ scrollComponent: true
 ```
 
 ### DummyComponent.hbs
-If the element contains the `data-scroll-component`, it will be added to the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) and execute `transitionIn-Out/start-stopLoopingAnimations` methods
+If the element contains the `data-scroll-component`, it will be added to the [scroll-tracker-component-manager](https://github.com/riccomediamonks/scroll-tracker-component-manager) and execute `enterView/leaveView/beyondView` methods
 
 ```sh
 <link rel="stylesheet" href="./dummy-foo.scss">
