@@ -66,32 +66,40 @@ import DummyFoo from './DummyFoo';
 
 class DummyFooTransitionController extends MubanTransitionController<DummyFoo>
 {
-	/**
-	 * @public
-	 * @method setupTransitionInTimeline
-	 * @description Use this method to setup your transition in timeline
-	 * */
-	protected setupTransitionInTimeline(): void {
-	  // this.transitionInTimeline.from(this.parentController.element, 1, {opacity: 0});
-	}
-
-	/**
-	* @public
-	* @method setupTransitionOutTimeline
-	* @description Use this method to setup your transition out timeline
-	* */
-	protected setupTransitionOutTimeline(): void {
-	  // this.transitionOutTimeline.to(this.parentController.element, 1, {opacity: 0});
-	}
-
+ /**
+   * Use this method to setup your transition in timeline
+   *
+   * @public
+   * @param {TimelineLite | TimelineMax} timeline 
+   * @param {T} parent The reference to your parent
+   * @param {string} id The id of your timeline   
+   */
+  protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+​
+  }
+​
   /**
-   * @protected
+   * Use this method to setup your transition out timeline
+   *  
+   * @public
+   * @param {TimelineLite | TimelineMax} timeline 
+   * @param {T} parent The reference to your parent
+   * @param {string} id The id of your timeline   
+   */
+  protected setupTransitionOutTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+​
+  }
+​
+  /**
+   * @public
    * @method setupLoopingAnimationTimeline
-   * @description Use this method to setup your looping animation timeline
-   * */
-  protected setupLoopingAnimationTimeline(): void {
-    // this.loopingAnimationTimeline.yoyo(true);
-    // this.loopingAnimationTimeline.to(this.parentController.element.querySelector('.js-loop-animation'), 1, {scale: .5});
+   * @param {TimelineMax} timeline 
+   * @param {T} parent The reference to your parent
+   * @param {string} id The id of your timeline   
+   * @description Use this method to setup your looping timeline
+   */
+  protected setupLoopingAnimationTimeline(timeline: TimelineMax, parent:T, id:string): void {
+	  
   }
 }
 
