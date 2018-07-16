@@ -7,11 +7,11 @@ The first method is by using the components element to find it.
 import { TransitionDirection } from 'transition-controller';
 
 protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
-   timeline.add(this.getTimeline(parent.element.querySelector('.js-child-component'), TransitionDirection.IN));
+   timeline.add(this.getTimeline(parent.getElement('.js-child-component'), TransitionDirection.IN));
 }
 
 protected setupTransitionOutTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
-   timeline.add(this.getTimeline(parent.element.querySelector('.js-child-component'), TransitionDirection.OUT));
+   timeline.add(this.getTimeline(parent.getElement('.js-child-component'), TransitionDirection.OUT));
 }
 ```
 
@@ -23,7 +23,7 @@ import getComponentForElement from 'muban-core/lib/utils/getComponentForElement'
 import { TransitionDirection } from 'transition-controller';
 
   protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
-    const component = getComponentForElement(this.parentController.element.querySelector('.js-child-component'));
+    const component = getComponentForElement(parent.getElement('.js-child-component'));
     timeline.add(this.getTimeline(component, TransitionDirection.IN));
   }
 ```
