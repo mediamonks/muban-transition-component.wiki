@@ -5,22 +5,32 @@ This mixin extends the mubanTransitionCoreMixin.
 After extending this mixin a couple of methods are added to your component, you can see all of them in the generated documentation. See below for the most common ones!
 
 ### transitionIn
-* Description: This method allows you to trigger a transitionIn on your component.
+* Description: Calling transition in will trigger transitionIn on your transition controller and
+   * start the desired timeline.
 * Parameters
   * `forceTransition`
     * type: `boolean`
     * required: `false`
-    * description: _If you trigger a transitionIn when the transitionOut is still running by default it will wait for the transitionOut to be complete, if you provide this flag it will force your new transition._
+    * description: _Add this flag if you want to overwrite any active transitions_
 * Returns 
   * `Promise<void>`
 
 ### transitionOut
-* Description: This method allows you to trigger a transitionOut on your component.
+* Description: Calling transition out will trigger transitionOut on your transition controller and
+   * start the desired timeline.
 * Parameters
   * `forceTransition`
     * type: `boolean`
     * required: `false`
-    * description: _If you trigger a transitionOut when the transitionIn is still running by default it will wait for the transitionIn to be complete, if you provide this flag it will force your new transiton._
+    * description: _this flag if you want to overwrite any active transitions_
+  * `id`
+    * type: `string`
+    * required: `false`
+    * description: _This is the id of the transition out timeline that you want to play_ 
+  * `reset`
+    * type: `boolean`
+    * required: `false`
+    * description: _If the reset flag is set to true it will re-initialize the current timeline_ 
 * Returns 
   * `Promise<void>`
 
@@ -40,12 +50,21 @@ After extending this mixin a couple of methods are added to your component, you 
   * `<void>`
 
 ### startLoopingAnimation
-* Description: Starts the loopingAnimation timeline for the component
+* Description: Start the looping animations on the current component
+* Parameters
+  * `id`
+    * type: `string`
+    * required: `false`
+    * description: _This is the id of the transition out timeline that you want to play_
+  * `reset`
+    * type: `boolean`
+    * required: `false`
+    * description: _If the reset flag is set to true it will re-initialize the current timeline_
 * Returns
   * `<void>`
 
 ### stopLoopingAnimation
-* Description: Stops the loopingAnimation timeline for the component
+* Description: This will stop the current looping animation, keep in mind it will not reset it just stop at the current state
 * Returns
   * `<void>`
 
@@ -71,10 +90,6 @@ After extending this mixin a couple of properties are added to your component, y
 ### eventNamespace
 * Type: `string`
 * Description: contains an unique generated number.
-
-### disposable
-* Type: `string`
-* Description: Contains a disposable-helper, utility class for handling various destructible things like timeouts, promises, disposable listeners, etc.
 
 ### dispatcher
 * Type: `EventDispatcher`
