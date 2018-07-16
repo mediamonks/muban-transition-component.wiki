@@ -1,3 +1,12 @@
+### Documentation and Examples
+## GitBook
+* [General Documentation](https://larsvanbraam.gitbook.io/transition-controller/introduction)
+
+## TypeDoc
+* [Latest TypeDoc](https://larsvanbraam.github.io/transition-controller/docs/)
+
+
+### Nesting Timelines
 The best part about components is that you can re-use them. This also applies to the timelines that you created for a component. When creating a **transition-component** that contains another **transition-component** you can add the _child-timeline_ to your _main-timeline_. There are 2 different ways of getting a _child-timeline_.
 
 ## Method 1:
