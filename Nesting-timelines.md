@@ -6,12 +6,12 @@ The first method is by using the components element to find it.
 ```sh
 import { TransitionDirection } from 'transition-controller';
 
-protected setupTransitionInTimeline(): void {
-   this.transitionInTimeline.add(this.getTimeline(this.parentController.element.querySelector('.js-child-component'), TransitionDirection.IN));
+protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+   timeline.add(this.getTimeline(parent.element.querySelector('.js-child-component'), TransitionDirection.IN));
 }
 
-protected setupTransitionOutTimeline(): void {
-   this.transitionOutTimeline.add(this.getTimeline(this.parentController.element.querySelector('.js-child-component'), TransitionDirection.OUT));
+protected setupTransitionOutTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+   timeline.add(this.getTimeline(parent.element.querySelector('.js-child-component'), TransitionDirection.OUT));
 }
 ```
 
@@ -22,8 +22,8 @@ The second method is by using the instance of the component to find it.
 import getComponentForElement from 'muban-core/lib/utils/getComponentForElement';
 import { TransitionDirection } from 'transition-controller';
 
-  protected setupTransitionInTimeline(): void {
+  protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
     const component = getComponentForElement(this.parentController.element.querySelector('.js-child-component'));
-    this.transitionInTimeline.add(this.getTimeline(component, TransitionDirection.IN));
+    timeline.add(this.getTimeline(component, TransitionDirection.IN));
   }
 ```
