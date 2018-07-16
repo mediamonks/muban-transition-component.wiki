@@ -74,7 +74,7 @@ class DummyFooTransitionController extends MubanTransitionController<DummyFoo>
    * @param {T} parent The reference to your parent
    * @param {string} id The id of your timeline   
    */
-  protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+  protected setupTransitionInTimeline(timeline:TimelineMax, parent:T, id:string): void {
 ​
   }
 ​
@@ -86,7 +86,7 @@ class DummyFooTransitionController extends MubanTransitionController<DummyFoo>
    * @param {T} parent The reference to your parent
    * @param {string} id The id of your timeline   
    */
-  protected setupTransitionOutTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+  protected setupTransitionOutTimeline(timeline:TimelineMax, parent:T, id:string): void {
 ​
   }
 ​
