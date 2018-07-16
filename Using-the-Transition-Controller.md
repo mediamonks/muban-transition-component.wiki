@@ -15,11 +15,11 @@ The first method is by using the components element to find it.
 ```sh
 import { TransitionDirection } from 'transition-controller';
 
-protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+protected setupTransitionInTimeline(timeline: TimelineMax, parent:T, id:string): void {
    timeline.add(this.getTimeline(parent.getElement('.js-child-component'), TransitionDirection.IN));
 }
 
-protected setupTransitionOutTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+protected setupTransitionOutTimeline(timeline: TimelineMax, parent:T, id:string): void {
    timeline.add(this.getTimeline(parent.getElement('.js-child-component'), TransitionDirection.OUT));
 }
 ```
@@ -31,7 +31,7 @@ The second method is by using the instance of the component to find it.
 import getComponentForElement from 'muban-core/lib/utils/getComponentForElement';
 import { TransitionDirection } from 'transition-controller';
 
-  protected setupTransitionInTimeline(timeline: TimelineLite | TimelineMax, parent:T, id:string): void {
+  protected setupTransitionInTimeline(timeline: TimelineMax, parent:T, id:string): void {
     const component = getComponentForElement(parent.getElement('.js-child-component'));
     timeline.add(this.getTimeline(component, TransitionDirection.IN));
   }
