@@ -26,20 +26,29 @@ Modify the src/app/component/layout/app/App.ts to add the [scroll-tracker-compon
 
 
 ```typescript
-import { IMubanTransitionMixin, MubanTransitionVariable } from 'muban-transition-component';
-import { ScrollTrackerComponentManager } from 'scroll-tracker-component-manager';
-import AbstractComponent from 'app/component/AbstractComponent';
 import getComponentForElement from 'muban-core/lib/utils/getComponentForElement';
+import MubanTransitionVariable from '../../src/lib/data/MubanTransitionVariable';
+import { IMubanTransitionMixin } from '../../src/lib/interface/IMubanTransitionMixin';
+import { ScrollTrackerComponentManager } from 'scroll-tracker-component-manager';
+import CoreComponent from 'muban-core/lib/CoreComponent';
 
-export default class App extends AbstractComponent {
+export default class App extends CoreComponent{
   static displayName: string = 'app-root';
 
   public scrollTrackerComponentManager: ScrollTrackerComponentManager<IMubanTransitionMixin> = new ScrollTrackerComponentManager<IMubanTransitionMixin>({
-    config: {
-      setDebugLabel: true,
-      debugBorderColor: 'red',
-      resizeDebounce: 100,
-    }
+    setDebugLabel: true,
+    debugBorderColor: 'red',
+
+    inViewProgressEnabled: true,
+
+    scrollThrottle: 100,
+    resizeDebounce: 100,
+
+    enableSmoothScroll: true,
+    smoothScrollOptions: {
+      damping: 0.1,
+      alwaysShowTracks: false,
+    },
   });
 
   constructor(element: HTMLElement) {
@@ -47,6 +56,10 @@ export default class App extends AbstractComponent {
     // for generic app logic
   }
 
+  /**
+   * @public
+   * @method allComponentsConstructed
+   */
   public adopted(): void {
     this.getElements(`[${MubanTransitionVariable.scrollComponentAttribute}]`).forEach(
       (element: HTMLElement) => {
