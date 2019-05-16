@@ -13,7 +13,7 @@ sg init
 This wil let you modify the default configuration of the seng-generator, in our case we want to modify the **template path**. When it comes up you should modify it to be the following:
 
 ```sh
-./build-tools/template,./node_modules/muban-transition-component/template
+./build-tools/generator-template,./node_modules/muban-transition-component/template
 ```
 
 ## Scaffold the AbstractTranstionBlock/Component.ts
