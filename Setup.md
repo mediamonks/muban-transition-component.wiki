@@ -27,10 +27,9 @@ Modify the src/app/component/layout/app/App.ts to add the [scroll-tracker-compon
 
 ```typescript
 import getComponentForElement from 'muban-core/lib/utils/getComponentForElement';
-import MubanTransitionVariable from '../../src/lib/data/MubanTransitionVariable';
-import { IMubanTransitionMixin } from '../../src/lib/interface/IMubanTransitionMixin';
+import { IMubanTransitionMixin, MubanTransitionVariable } from 'muban-transition-component';
 import { ScrollTrackerComponentManager } from 'scroll-tracker-component-manager';
-import CoreComponent from 'muban-core/lib/CoreComponent';
+import AbstractComponent from '../../AbstractComponent';
 
 export default class App extends CoreComponent{
   static displayName: string = 'app-root';
