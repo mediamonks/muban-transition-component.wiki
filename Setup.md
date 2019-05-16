@@ -22,7 +22,7 @@ node ./node_modules/muban-transition-component/tool/scaffold.js
 ```
 
 ## Modify/Covert the App.ts
-Modify the src/app/component/layout/app/App.ts to add the [scroll-tracker-component-manager](https://github.com/riccoarntz/scroll-tracker-component-manager/wiki)
+Modify the src/app/component/layout/app/App.ts to add the [scroll-tracker-component-manager](https://github.com/riccoarntz/scroll-tracker-component-manager/wiki), read [documentation](https://github.com/riccoarntz/scroll-tracker-component-manager/wiki) to see what options you can pass to the constructor.
 
 
 ```typescript
