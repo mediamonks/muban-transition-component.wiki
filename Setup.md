@@ -43,7 +43,7 @@ export default class App extends CoreComponent{
     scrollThrottle: 100,
     resizeDebounce: 100,
 
-    enableSmoothScroll: true,
+    enableSmoothScroll: false,
     smoothScrollOptions: {
       damping: 0.1,
       alwaysShowTracks: false,
