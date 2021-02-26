@@ -31,27 +31,34 @@ import { IMubanTransitionMixin, MubanTransitionVariable } from 'muban-transition
 import { ScrollTrackerComponentManager } from 'scroll-tracker-component-manager';
 import AbstractComponent from '../../AbstractComponent';
 
-export default class App extends CoreComponent{
-  static displayName: string = 'app-root';
+export default class App extends AbstractComponent {
+  public static readonly displayName: string = 'app-root';
 
-  public scrollTrackerComponentManager: ScrollTrackerComponentManager<IMubanTransitionMixin> = new ScrollTrackerComponentManager<IMubanTransitionMixin>({
+  public readonly scrollTrackerComponentManager: ScrollTrackerComponentManager<
+    IMubanTransitionMixin
+    > = new ScrollTrackerComponentManager<IMubanTransitionMixin>({
+    inViewProgressEnabled: false,
     setDebugLabel: true,
     debugBorderColor: 'red',
-
-    inViewProgressEnabled: true,
-
     scrollThrottle: 100,
     resizeDebounce: 100,
     // When this is enabled you should set the container(body) to a fixed height(100%).
     enableSmoothScroll: false,
     smoothScrollOptions: {
       damping: 0.1,
+      thumbMinSize: 20,
+      renderByPixels: true,
       alwaysShowTracks: false,
+      continuousScrolling: true,
+      wheelEventTarget: null,
+      plugins: {},
     },
   });
 
-  constructor(element: HTMLElement) {
+  // eslint-disable-next-line no-useless-constructor
+  public constructor(element: HTMLElement) {
     super(element);
+
     // for generic app logic
   }
 
@@ -62,7 +69,9 @@ export default class App extends CoreComponent{
   public adopted(): void {
     this.getElements(`[${MubanTransitionVariable.scrollComponentAttribute}]`).forEach(
       (element: HTMLElement) => {
-        this.scrollTrackerComponentManager.addComponentToScrollTracker(<IMubanTransitionMixin>getComponentForElement(element));
+        this.scrollTrackerComponentManager.addComponentToScrollTracker(getComponentForElement(
+          element,
+        ) as IMubanTransitionMixin);
       },
     );
   }
@@ -71,8 +80,8 @@ export default class App extends CoreComponent{
     // clean up stuff when hot reloading
     if (this.scrollTrackerComponentManager) {
       this.scrollTrackerComponentManager.dispose();
-      this.scrollTrackerComponentManager = null;
     }
+    super.dispose();
   }
 }
 ```
